@@ -1,4 +1,4 @@
-const express = require('express');
+ const express = require('express');
 const Database = require('better-sqlite3');
 const path = require('path');
 const crypto = require('crypto');
@@ -7,7 +7,8 @@ const app = express();
 app.use(express.json({ limit: '5mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-const DB_PATH = process.env.DB_PATH || './vector-classes.db';
+// ==================== DATABASE SETUP ====================
+const DB_PATH = './vector-classes.db';
 const db = new Database(DB_PATH);
 
 db.exec(`
@@ -54,6 +55,7 @@ function hashPassword(pw) {
   return crypto.createHash('sha256').update(pw + '::VC_SALT_2024').digest('hex');
 }
 
+// Teacher auto-setup
 const username = 'mukeshyadav';
 const passwordHash = hashPassword('Mukesh@2024');
 const name = 'Mukesh Yadav';
@@ -61,6 +63,7 @@ db.prepare('DELETE FROM teacher').run();
 db.prepare('INSERT INTO teacher (username, password_hash, name) VALUES (?, ?, ?)')
   .run(username, passwordHash, name);
 
+// Auto monthly fees
 function generateMonthlyFees() {
   const curYear = new Date().getFullYear();
   const curMonth = new Date().getMonth() + 1;
@@ -101,6 +104,8 @@ function recomputeStatuses() {
 
 generateMonthlyFees();
 recomputeStatuses();
+
+// ==================== API ROUTES ====================
 
 app.post('/api/login', (req, res) => {
   const { username, password } = req.body || {};
