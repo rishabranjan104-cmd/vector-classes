@@ -1,4 +1,4 @@
-{
+ {
   "name": "vector-classes",
   "version": "1.0.0",
   "main": "server.js",
@@ -7,7 +7,7 @@
   },
   "dependencies": {
     "express": "^4.19.2",
-    "better-sqlite3": "^11.0.0"
+    "better-sqlite3": "^12.9.0"
   },
   "engines": {
     "node": "18.x"
