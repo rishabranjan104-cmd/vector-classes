@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -6,74 +6,70 @@
 <title>VECTOR CLASSES</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#142a4c;--gold:#c9a227;--green:#15803d;--red:#b91c1c;--amber:#b45309;--line:#e2e8f0;--muted:#64748b}
 body{font-family:'Segoe UI',Arial,sans-serif;background:#f4f6fa;color:#1a2333;line-height:1.5}
-.view{display:none;min-height:100vh}
-.view.active{display:block}
-.public-header{background:#142a4c;color:white;padding:1.5rem 2rem}
+.view{display:none;min-height:100vh}.view.active{display:block}
+.public-header{background:var(--navy);color:white;padding:1.5rem 2rem}
 .brand{display:flex;align-items:center;gap:1rem}
-.brand-mark{width:56px;height:56px;background:#c9a227;color:#142a4c;font-weight:800;font-size:1.4rem;display:flex;align-items:center;justify-content:center;border-radius:12px}
-.brand-text h1{font-size:1.5rem;letter-spacing:.08em}
-.brand-text p{font-size:.85rem;color:#c9a227;text-transform:uppercase}
+.brand-mark{width:56px;height:56px;background:var(--gold);color:var(--navy);font-weight:800;font-size:1.4rem;display:flex;align-items:center;justify-content:center;border-radius:12px}
+.brand-text h1{font-size:1.5rem;letter-spacing:.08em}.brand-text p{font-size:.85rem;color:var(--gold);text-transform:uppercase}
 .hero{max-width:560px;margin:3rem auto;text-align:center;background:white;border-radius:18px;padding:3rem 2rem;box-shadow:0 10px 30px rgba(0,0,0,.1)}
-.hero h2{color:#142a4c;margin-bottom:1rem}
-.btn-hero{background:#c9a227;color:#142a4c;border:none;padding:1.2rem 2rem;font-size:1.1rem;font-weight:700;border-radius:100px;width:100%;cursor:pointer}
-.hero-hint{margin-top:1.5rem;font-size:.9rem;color:#64748b}
-.hero-hint a{color:#1e56a0;font-weight:600}
-.topbar{background:white;border-bottom:1px solid #e2e8f0;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center}
+.hero h2{color:var(--navy);margin-bottom:1rem}
+.btn-hero{background:var(--gold);color:var(--navy);border:none;padding:1.2rem 2rem;font-size:1.1rem;font-weight:700;border-radius:100px;width:100%;cursor:pointer}
+.hero-hint{margin-top:1.5rem;font-size:.9rem;color:var(--muted)}.hero-hint a{color:#1e56a0;font-weight:600}
+.topbar{background:white;border-bottom:1px solid var(--line);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center}
 .workspace{display:flex;min-height:calc(100vh - 60px)}
-.side-nav{width:200px;background:white;border-right:1px solid #e2e8f0;padding:1rem;display:flex;flex-direction:column;gap:.3rem}
-.nav-item{background:none;border:none;text-align:left;padding:.7rem;border-radius:8px;cursor:pointer;font-weight:500}
-.nav-item.active{background:#142a4c;color:white}
-.content{flex:1;padding:2rem}
-.tab-pane{display:none}
-.tab-pane.active{display:block}
-.card{background:white;border-radius:12px;padding:1.5rem;box-shadow:0 2px 8px rgba(0,0,0,.05);margin-bottom:1rem}
-input,select,textarea{padding:.7rem;border:1.5px solid #cbd5e1;border-radius:8px;width:100%;margin-bottom:.5rem}
-button{cursor:pointer}
-.btn-primary{background:#142a4c;color:white;border:none;padding:.7rem 1.3rem;border-radius:8px;font-weight:600}
-.btn-gold{background:#c9a227;color:#142a4c;border:none;padding:.7rem 1.3rem;border-radius:8px;font-weight:600}
-.btn-danger{background:#b91c1c;color:white;border:none;padding:.5rem 1rem;border-radius:8px}
+.side-nav{width:200px;background:white;border-right:1px solid var(--line);padding:1rem;display:flex;flex-direction:column;gap:.3rem;flex-shrink:0}
+.nav-item{background:none;border:none;text-align:left;padding:.7rem;border-radius:8px;cursor:pointer;font-weight:500;font-size:.95rem}
+.nav-item.active{background:var(--navy);color:white}
+.content{flex:1;padding:1.5rem;overflow-x:hidden;min-width:0}
+.tab-pane{display:none}.tab-pane.active{display:block}
+.card{background:white;border-radius:12px;padding:1.2rem;box-shadow:0 2px 8px rgba(0,0,0,.05);margin-bottom:1rem}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem;margin-bottom:1.2rem}
+.stat-card{background:white;border-radius:12px;padding:.9rem 1rem;border-left:4px solid #1e56a0;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.stat-card.gold{border-left-color:var(--gold)}.stat-card.green{border-left-color:var(--green)}.stat-card.red{border-left-color:var(--red)}
+.stat-value{font-size:1.3rem;font-weight:700;color:var(--navy)}.stat-label{font-size:.78rem;color:var(--muted)}
+input,select,textarea{padding:.6rem;border:1.5px solid #cbd5e1;border-radius:8px;width:100%;margin-bottom:.5rem;font-family:inherit;font-size:.95rem}
+button{cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--navy);color:white;border:none;padding:.6rem 1.1rem;border-radius:8px;font-weight:600}
+.btn-gold{background:var(--gold);color:var(--navy);border:none;padding:.6rem 1.1rem;border-radius:8px;font-weight:600}
+.btn-danger{background:var(--red);color:white;border:none;padding:.4rem .8rem;border-radius:8px;font-size:.85rem}
+.btn-outline{background:white;border:1px solid #cbd5e1;padding:.4rem .8rem;border-radius:8px;font-size:.85rem;font-weight:600}
 .modal-overlay{position:fixed;inset:0;background:rgba(20,42,76,.55);display:none;align-items:center;justify-content:center;padding:1rem;z-index:1000}
 .modal-overlay.visible{display:flex}
 .modal{background:white;border-radius:18px;max-width:500px;width:100%;max-height:90vh;overflow-y:auto}
-.modal-wide{max-width:700px}
-.modal-header{padding:1rem 1.4rem;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between}
+.modal-wide{max-width:750px}
+.modal-header{padding:1rem 1.4rem;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
 .modal-body{padding:1.4rem}
-.modal-close{background:none;border:none;font-size:1.4rem;cursor:pointer}
-.stat-card{background:white;border-radius:12px;padding:1rem;border-left:4px solid #1e56a0;margin-bottom:.8rem;display:inline-block;min-width:180px;margin-right:.8rem}
-.badge{display:inline-block;padding:.25rem .6rem;border-radius:100px;font-size:.75rem;font-weight:700}
-.badge.green{background:#dcfce7;color:#15803d}
-.badge.red{background:#fee2e2;color:#b91c1c}
-.badge.amber{background:#fef3c7;color:#b45309}
-.badge.upcoming{background:#e2e8f0;color:#64748b}
-table{width:100%;border-collapse:collapse}
-th,td{padding:.7rem;text-align:left;border-bottom:1px solid #e2e8f0}
-th{background:#f4f6fa;font-size:.8rem;text-transform:uppercase;color:#64748b}
+.modal-close{background:none;border:none;font-size:1.4rem}
+.badge{display:inline-block;padding:.2rem .6rem;border-radius:100px;font-size:.75rem;font-weight:700}
+.badge.green{background:#dcfce7;color:var(--green)}.badge.red{background:#fee2e2;color:var(--red)}
+.badge.amber{background:#fef3c7;color:var(--amber)}.badge.blue{background:#e7eefb;color:#1e56a0}
+.badge.gray{background:#e2e8f0;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:.65rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#f4f6fa;font-size:.75rem;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .toast-container{position:fixed;top:1rem;right:1rem;z-index:2000}
 .toast{background:white;padding:.8rem 1rem;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.15);border-left:4px solid #1e56a0;margin-bottom:.5rem;font-size:.9rem}
-.toast.success{border-left-color:#15803d}
-.toast.error{border-left-color:#b91c1c}
-.month-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.5rem}
-.month-tile{padding:.7rem;border-radius:10px;border:1px solid #e2e8f0;text-align:center}
-.month-tile.paid{background:#dcfce7;border-color:#15803d}
-.month-tile.partial{background:#fef3c7;border-color:#b45309}
-.month-tile.pending{background:#fee2e2;border-color:#b91c1c}
-.month-tile.upcoming{background:#f1f5f9}
-.m-name{font-size:.78rem;font-weight:700;text-transform:uppercase}
-.m-amount{font-size:1rem;font-weight:700;margin:.2rem 0}
-.m-status{font-size:.72rem;font-weight:700}
+.toast.success{border-left-color:var(--green)}.toast.error{border-left-color:var(--red)}
+.month-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:.5rem}
+.month-tile{padding:.7rem;border-radius:10px;border:1px solid var(--line);text-align:center}
+.month-tile.paid{background:#dcfce7;border-color:var(--green)}.month-tile.partial{background:#fef3c7;border-color:var(--amber)}
+.month-tile.pending{background:#fee2e2;border-color:var(--red)}.month-tile.upcoming{background:#f1f5f9}
+.m-name{font-size:.75rem;font-weight:700;text-transform:uppercase}.m-amount{font-size:1rem;font-weight:700;margin:.2rem 0}.m-status{font-size:.7rem;font-weight:700}
+.tab-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+@media(max-width:700px){.workspace{flex-direction:column}.side-nav{width:100%;flex-direction:row;overflow-x:auto;border-right:none;border-bottom:1px solid var(--line)}.nav-item{white-space:nowrap}.form-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
+<!-- ============ PUBLIC VIEW ============ -->
 <div id="publicView" class="view active">
   <div class="public-header">
     <div class="brand">
       <div class="brand-mark">VC</div>
-      <div class="brand-text">
-        <h1>VECTOR CLASSES</h1>
-        <p>Coaching Management System</p>
-      </div>
+      <div class="brand-text"><h1>VECTOR CLASSES</h1><p>Coaching Management System</p></div>
     </div>
   </div>
   <div class="hero">
@@ -84,74 +80,133 @@ th{background:#f4f6fa;font-size:.8rem;text-transform:uppercase;color:#64748b}
   </div>
 </div>
 
+<!-- FEE LOOKUP MODAL -->
 <div id="feeLookupModal" class="modal-overlay">
   <div class="modal modal-wide">
-    <div class="modal-header">
-      <h3>Check Pending Fees</h3>
-      <button class="modal-close" id="closeFeeModal">✕</button>
-    </div>
+    <div class="modal-header"><h3>Check Pending Fees</h3><button class="modal-close" id="closeFeeModal">✕</button></div>
     <div class="modal-body">
       <div id="feeSearchStep">
-        <p style="margin-bottom:1rem;color:#64748b">Enter Student ID and registered mobile number</p>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        <div class="form-grid">
           <div><label>Student ID</label><input id="lookupCode" placeholder="VC-2024-0001"/></div>
           <div><label>Mobile</label><input id="lookupMobile" maxlength="10" placeholder="10-digit mobile"/></div>
         </div>
-        <div id="lookupError" style="color:#b91c1c;font-size:.85rem;margin:.5rem 0"></div>
-        <button id="checkFeesBtn" class="btn-primary" style="width:100%;margin-top:1rem">CHECK FEES</button>
+        <div id="lookupError" style="color:var(--red);font-size:.85rem;margin:.5rem 0"></div>
+        <button id="checkFeesBtn" class="btn-primary" style="width:100%">CHECK FEES</button>
       </div>
       <div id="feeResultStep" style="display:none"></div>
     </div>
   </div>
 </div>
 
+<!-- TEACHER LOGIN MODAL -->
 <div id="teacherLoginModal" class="modal-overlay">
   <div class="modal">
-    <div class="modal-header">
-      <h3>Teacher Login</h3>
-      <button class="modal-close" id="closeTeacherLogin">✕</button>
-    </div>
+    <div class="modal-header"><h3>Teacher Login</h3><button class="modal-close" id="closeTeacherLogin">✕</button></div>
     <div class="modal-body">
       <div><label>Username</label><input id="teacherUser" /></div>
       <div><label>Password</label><input id="teacherPass" type="password" /></div>
-      <div id="teacherLoginError" style="color:#b91c1c;font-size:.85rem;min-height:1.2rem"></div>
+      <div id="teacherLoginError" style="color:var(--red);font-size:.85rem;min-height:1.2rem"></div>
       <button id="teacherLoginBtn" class="btn-primary" style="width:100%">Sign In</button>
     </div>
   </div>
 </div>
 
+<!-- TEACHER VIEW -->
 <div id="teacherView" class="view">
   <div class="topbar">
     <div><b>VECTOR CLASSES</b></div>
-    <div><span id="teacherName"></span> <button id="logoutBtn" class="btn-primary">Logout</button></div>
+    <div><span id="teacherName"></span> <button id="logoutBtn" class="btn-primary" style="margin-left:1rem">Logout</button></div>
   </div>
   <div class="workspace">
     <div class="side-nav">
-      <button class="nav-item active" data-tab="students">Students</button>
-      <button class="nav-item" data-tab="fees">Fees</button>
+      <button class="nav-item active" data-tab="dashboard">📊 Dashboard</button>
+      <button class="nav-item" data-tab="students">👨‍🎓 Students</button>
+      <button class="nav-item" data-tab="fees">💰 Fees</button>
+      <button class="nav-item" data-tab="attendance">📋 Attendance</button>
+      <button class="nav-item" data-tab="batches">📚 Batches</button>
+      <button class="nav-item" data-tab="exams">📝 Exams</button>
+      <button class="nav-item" data-tab="reports">📈 Reports</button>
     </div>
     <div class="content">
-      <div id="tab-students" class="tab-pane active">
-        <div style="display:flex;justify-content:space-between;margin-bottom:1rem">
-          <h2>Students</h2>
+
+      <!-- Dashboard -->
+      <div id="tab-dashboard" class="tab-pane active">
+        <h2 style="margin-bottom:1rem;color:var(--navy)">Dashboard</h2>
+        <div id="dashStats" class="stats-grid"></div>
+        <div class="form-grid" style="gap:1rem">
+          <div class="card"><h3 style="color:var(--navy);margin-bottom:.7rem">Recent Admissions</h3><div id="recentAdmissions"></div></div>
+          <div class="card"><h3 style="color:var(--navy);margin-bottom:.7rem">Recent Activities</h3><div id="recentActivities"></div></div>
+        </div>
+      </div>
+
+      <!-- Students -->
+      <div id="tab-students" class="tab-pane">
+        <div class="tab-header">
+          <h2 style="color:var(--navy)">Students</h2>
           <button id="addStudentBtn" class="btn-gold">+ Add Student</button>
         </div>
+        <input id="studentSearch" placeholder="Search by name, code, or mobile..." style="max-width:400px"/>
         <div id="studentsTable"></div>
       </div>
+
+      <!-- Fees -->
       <div id="tab-fees" class="tab-pane">
-        <h2>Fees</h2>
+        <h2 style="color:var(--navy);margin-bottom:1rem">Fees Management</h2>
+        <div id="feesSummary" class="stats-grid"></div>
         <div id="feesList"></div>
       </div>
+
+      <!-- Attendance -->
+      <div id="tab-attendance" class="tab-pane">
+        <h2 style="color:var(--navy);margin-bottom:1rem">Attendance</h2>
+        <div class="card">
+          <div class="form-grid">
+            <div><label>Date</label><input id="attDate" type="date"/></div>
+            <div><label>Batch</label><select id="attBatch"></select></div>
+          </div>
+          <button id="loadAttendanceBtn" class="btn-primary" style="margin-top:.5rem">Load Students</button>
+          <div id="attendanceList" style="margin-top:1rem"></div>
+          <button id="saveAttendanceBtn" class="btn-primary" style="display:none;margin-top:1rem">💾 Save Attendance</button>
+        </div>
+      </div>
+
+      <!-- Batches -->
+      <div id="tab-batches" class="tab-pane">
+        <div class="tab-header">
+          <h2 style="color:var(--navy)">Batches</h2>
+          <button id="addBatchBtn" class="btn-gold">+ Create Batch</button>
+        </div>
+        <div id="batchesTable"></div>
+      </div>
+
+      <!-- Exams -->
+      <div id="tab-exams" class="tab-pane">
+        <div class="tab-header">
+          <h2 style="color:var(--navy)">Examinations</h2>
+          <button id="addExamBtn" class="btn-gold">+ Create Exam</button>
+        </div>
+        <div id="examsTable"></div>
+        <div id="resultsSection" style="margin-top:1rem"></div>
+      </div>
+
+      <!-- Reports -->
+      <div id="tab-reports" class="tab-pane">
+        <h2 style="color:var(--navy);margin-bottom:1rem">Reports</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem">
+          <button class="card" style="text-align:center;font-size:.95rem;font-weight:600;border:none;padding:1.5rem" id="repStudents">👨‍🎓<br/>Student Records</button>
+          <button class="card" style="text-align:center;font-size:.95rem;font-weight:600;border:none;padding:1.5rem" id="repPayments">💵<br/>Payment History</button>
+          <button class="card" style="text-align:center;font-size:.95rem;font-weight:600;border:none;padding:1.5rem" id="repPending">⚠️<br/>Pending Fees</button>
+        </div>
+      </div>
+
     </div>
   </div>
 </div>
 
+<!-- GENERIC MODAL -->
 <div id="genericModal" class="modal-overlay">
   <div class="modal modal-wide">
-    <div class="modal-header">
-      <h3 id="gmTitle"></h3>
-      <button class="modal-close" id="gmClose">✕</button>
-    </div>
+    <div class="modal-header"><h3 id="gmTitle"></h3><button class="modal-close" id="gmClose">✕</button></div>
     <div class="modal-body" id="gmBody"></div>
   </div>
 </div>
@@ -183,7 +238,9 @@ function openGeneric(title, body) {
   openModal($('genericModal'));
 }
 $('gmClose').addEventListener('click', () => closeModal($('genericModal')));
+$('genericModal').addEventListener('click', e => { if(e.target === $('genericModal')) closeModal($('genericModal')); });
 
+// ============ PUBLIC FEE LOOKUP ============
 $('openFeeLookupBtn').addEventListener('click', () => {
   $('feeSearchStep').style.display = 'block';
   $('feeResultStep').style.display = 'none';
@@ -198,14 +255,11 @@ $('checkFeesBtn').addEventListener('click', async () => {
   const code = $('lookupCode').value.trim();
   const mobile = $('lookupMobile').value.trim();
   $('lookupError').textContent = '';
-
   if (!code || !mobile) { $('lookupError').textContent = 'Both fields required.'; return; }
   if (!/^\d{10}$/.test(mobile)) { $('lookupError').textContent = 'Mobile must be 10 digits.'; return; }
-
   try {
     const res = await fetch('/api/fee-check', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ studentCode: code, mobile })
     });
     const data = await res.json();
@@ -213,9 +267,7 @@ $('checkFeesBtn').addEventListener('click', async () => {
     renderFeeView(data);
     $('feeSearchStep').style.display = 'none';
     $('feeResultStep').style.display = 'block';
-  } catch (e) {
-    $('lookupError').textContent = 'Server error. Try again.';
-  }
+  } catch (e) { $('lookupError').textContent = 'Server error.'; }
 });
 
 function renderFeeView(data) {
@@ -224,13 +276,13 @@ function renderFeeView(data) {
     <div class="card">
       <h3>${esc(student.name)}</h3>
       <p>Student ID: <b>${esc(student.studentCode)}</b></p>
-      <p>Class: ${esc(student.className || '-')}</p>
+      <p>Class: ${esc(student.className || '-')} ${student.batch ? '· Batch: ' + esc(student.batch) : ''}</p>
       <p>Admission: ${esc(student.admissionDate)}</p>
     </div>
-    <div>
-      <span class="stat-card">Total: <b>${fmtMoney(summary.total)}</b></span>
-      <span class="stat-card">Paid: <b>${fmtMoney(summary.paid)}</b></span>
-      <span class="stat-card">Pending: <b>${fmtMoney(summary.pending)}</b></span>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-value">${fmtMoney(summary.total)}</div><div class="stat-label">Total Fees</div></div>
+      <div class="stat-card green"><div class="stat-value">${fmtMoney(summary.paid)}</div><div class="stat-label">Paid</div></div>
+      <div class="stat-card red"><div class="stat-value">${fmtMoney(summary.pending)}</div><div class="stat-label">Pending</div></div>
     </div>
     <h4 style="margin:1rem 0 .5rem">Monthly Fee Calendar</h4>
     <div class="month-grid">
@@ -254,6 +306,7 @@ function renderFeeView(data) {
   $('feeResultStep').innerHTML = html;
 }
 
+// ============ TEACHER LOGIN ============
 $('teacherLoginLink').addEventListener('click', e => {
   e.preventDefault();
   $('teacherUser').value = '';
@@ -267,13 +320,10 @@ $('teacherLoginBtn').addEventListener('click', async () => {
   const username = $('teacherUser').value.trim();
   const password = $('teacherPass').value;
   $('teacherLoginError').textContent = '';
-
   if (!username || !password) { $('teacherLoginError').textContent = 'Enter username and password.'; return; }
-
   try {
     const res = await fetch('/api/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ username, password })
     });
     const data = await res.json();
@@ -283,11 +333,9 @@ $('teacherLoginBtn').addEventListener('click', async () => {
     closeModal($('teacherLoginModal'));
     $('publicView').classList.remove('active');
     $('teacherView').classList.add('active');
-    loadStudents();
+    loadDashboard();
     toast('Welcome, ' + currentTeacher.name, 'success');
-  } catch (e) {
-    $('teacherLoginError').textContent = 'Server error.';
-  }
+  } catch (e) { $('teacherLoginError').textContent = 'Server error.'; }
 });
 
 $('logoutBtn').addEventListener('click', () => {
@@ -296,84 +344,189 @@ $('logoutBtn').addEventListener('click', () => {
   $('publicView').classList.add('active');
 });
 
+// ============ TABS ============
 document.querySelectorAll('.nav-item').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
     btn.classList.add('active');
-    $('tab-' + btn.dataset.tab).classList.add('active');
-    if (btn.dataset.tab === 'students') loadStudents();
+    const tab = btn.dataset.tab;
+    $('tab-' + tab).classList.add('active');
+    if (tab === 'dashboard') loadDashboard();
+    if (tab === 'students') loadStudents();
+    if (tab === 'fees') loadFees();
+    if (tab === 'attendance') loadAttendanceTab();
+    if (tab === 'batches') loadBatches();
+    if (tab === 'exams') loadExams();
   });
 });
 
+// ============ DASHBOARD ============
+async function loadDashboard() {
+  try {
+    const res = await fetch('/api/dashboard');
+    const data = await res.json();
+    const s = data.stats;
+    $('dashStats').innerHTML = `
+      <div class="stat-card"><div class="stat-value">${s.totalStudents}</div><div class="stat-label">Total Students</div></div>
+      <div class="stat-card green"><div class="stat-value">${s.activeStudents}</div><div class="stat-label">Active Students</div></div>
+      <div class="stat-card gold"><div class="stat-value">${s.todayAttendance}</div><div class="stat-label">Today's Attendance</div></div>
+      <div class="stat-card"><div class="stat-value">${fmtMoney(s.totalCollected)}</div><div class="stat-label">Fees Collected</div></div>
+      <div class="stat-card red"><div class="stat-value">${fmtMoney(s.totalPending)}</div><div class="stat-label">Pending Fees</div></div>
+    `;
+    $('recentAdmissions').innerHTML = data.recentAdmissions.length === 0
+      ? '<p style="color:var(--muted)">No students yet.</p>'
+      : data.recentAdmissions.map(s => `<div style="padding:.5rem 0;border-bottom:1px solid var(--line);font-size:.9rem"><b>${esc(s.name)}</b> — ${esc(s.student_code)} <span style="color:var(--muted);font-size:.8rem">(${s.admission_date})</span></div>`).join('');
+    $('recentActivities').innerHTML = data.recentActivities.length === 0
+      ? '<p style="color:var(--muted)">No activity yet.</p>'
+      : data.recentActivities.map(a => `<div style="padding:.5rem 0;border-bottom:1px solid var(--line);font-size:.85rem"><b>${esc(a.action)}</b><br/><span style="color:var(--muted)">${esc(a.details || '')}</span></div>`).join('');
+  } catch (e) { toast('Could not load dashboard', 'error'); }
+}
+
+// ============ STUDENTS ============
 async function loadStudents() {
+  const search = ($('studentSearch').value || '').trim();
+  try {
+    const res = await fetch('/api/students' + (search ? '?search=' + encodeURIComponent(search) : ''));
+    const data = await res.json();
+    if (data.students.length === 0) {
+      $('studentsTable').innerHTML = '<div class="card" style="text-align:center;color:var(--muted)">No students found.</div>';
+      return;
+    }
+    $('studentsTable').innerHTML = `<div class="card"><table>
+      <tr><th>ID</th><th>Name</th><th>Mobile</th><th>Class</th><th>Batch</th><th>Pending</th><th>Actions</th></tr>
+      ${data.students.map(s => `
+        <tr>
+          <td><b>${esc(s.student_code)}</b></td>
+          <td>${esc(s.name)}</td>
+          <td>${esc(s.mobile)}</td>
+          <td>${esc(s.class_name || '-')}</td>
+          <td>${s.batch_name ? '<span class="badge blue">' + esc(s.batch_name) + '</span>' : '-'}</td>
+          <td>${s.pending > 0 ? '<span class="badge red">' + fmtMoney(s.pending) + '</span>' : '<span class="badge green">₹0</span>'}</td>
+          <td>
+            <button class="btn-outline" onclick="editStudent(${s.id})">✏️</button>
+            <button class="btn-gold" onclick="payClear(${s.id},'${esc(s.name)}')">PAY CLEAR</button>
+            <button class="btn-danger" onclick="deleteStudent(${s.id},'${esc(s.name)}')">🗑️</button>
+          </td>
+        </tr>
+      `).join('')}
+    </table></div>`;
+  } catch (e) { toast('Could not load students', 'error'); }
+}
+$('studentSearch').addEventListener('input', loadStudents);
+
+$('addStudentBtn').addEventListener('click', () => openStudentForm(null));
+
+async function openStudentForm(student) {
+  const isEdit = !!student;
+  const s = student || {};
+  let batchOptions = '<option value="">None</option>';
+  try {
+    const bRes = await fetch('/api/batches');
+    const bData = await bRes.json();
+    batchOptions += bData.batches.map(b => `<option value="${b.id}" ${s.batch_id === b.id ? 'selected' : ''}>${esc(b.name)}</option>`).join('');
+  } catch (e) {}
+  const html = `
+    <div class="form-grid">
+      <div><label>Name*</label><input id="sfName" value="${esc(s.name || '')}"/></div>
+      <div><label>Parent</label><input id="sfParent" value="${esc(s.parent_name || '')}"/></div>
+      <div><label>Mobile*</label><input id="sfMobile" maxlength="10" value="${esc(s.mobile || '')}"/></div>
+      <div><label>Class</label><input id="sfClass" value="${esc(s.class_name || '')}"/></div>
+      <div><label>Batch</label><select id="sfBatch">${batchOptions}</select></div>
+      <div><label>Admission Date*</label><input id="sfAdmission" type="date" value="${esc(s.admission_date || today())}"/></div>
+      <div><label>Status</label><select id="sfStatus"><option value="active" ${s.status !== 'inactive' ? 'selected' : ''}>Active</option><option value="inactive" ${s.status === 'inactive' ? 'selected' : ''}>Inactive</option></select></div>
+      <div style="grid-column:1/-1"><label>Address</label><textarea id="sfAddress">${esc(s.address || '')}</textarea></div>
+    </div>
+    <div id="sfError" style="color:var(--red);font-size:.85rem;min-height:1.2rem"></div>
+    <button class="btn-primary" onclick="saveStudent(${isEdit ? s.id : 'null'})">${isEdit ? '💾 UPDATE' : '💾 SAVE STUDENT'}</button>
+  `;
+  openGeneric(isEdit ? 'Edit Student' : 'Add Student', html);
+}
+
+window.editStudent = async function(id) {
   try {
     const res = await fetch('/api/students');
     const data = await res.json();
-    const rows = data.students.map(s => `
-      <tr>
-        <td><b>${esc(s.student_code)}</b></td>
-        <td>${esc(s.name)}</td>
-        <td>${esc(s.mobile)}</td>
-        <td>${esc(s.class_name || '-')}</td>
-        <td>${s.pending > 0 ? `<span class="badge red">${fmtMoney(s.pending)}</span>` : '<span class="badge green">₹0</span>'}</td>
-        <td><button class="btn-gold" onclick="payClear(${s.id},'${esc(s.name)}')">PAY CLEAR</button></td>
-      </tr>
-    `).join('');
-    $('studentsTable').innerHTML = `<div class="card"><table>
-      <tr><th>ID</th><th>Name</th><th>Mobile</th><th>Class</th><th>Pending</th><th>Action</th></tr>
-      ${rows}
-    </table></div>`;
-    $('feesList').innerHTML = $('studentsTable').innerHTML;
-  } catch (e) { toast('Could not load students', 'error'); }
-}
+    const s = data.students.find(x => x.id === id);
+    if (!s) { toast('Student not found', 'error'); return; }
+    openStudentForm(s);
+  } catch (e) { toast('Error', 'error'); }
+};
 
-$('addStudentBtn').addEventListener('click', () => {
-  const html = `
-    <div><label>Name*</label><input id="sfName"/></div>
-    <div><label>Mobile*</label><input id="sfMobile" maxlength="10"/></div>
-    <div><label>Class</label><input id="sfClass"/></div>
-    <div><label>Admission Date*</label><input id="sfAdmission" type="date" value="${today()}"/></div>
-    <div><label>Address</label><textarea id="sfAddress"></textarea></div>
-    <div id="sfError" style="color:#b91c1c"></div>
-    <button class="btn-primary" onclick="saveStudent()">SAVE STUDENT</button>
-  `;
-  openGeneric('Add Student', html);
-});
-
-window.saveStudent = async function() {
+window.saveStudent = async function(id) {
   const name = $('sfName').value.trim();
   const mobile = $('sfMobile').value.trim();
-  const class_name = $('sfClass').value.trim();
   const admission_date = $('sfAdmission').value;
-  const address = $('sfAddress').value.trim();
   $('sfError').textContent = '';
-
   if (!name || !mobile || !admission_date) { $('sfError').textContent = 'Required fields missing.'; return; }
-
+  const body = {
+    name, mobile, admission_date,
+    parent_name: $('sfParent').value.trim(),
+    class_name: $('sfClass').value.trim(),
+    batch_id: $('sfBatch').value ? Number($('sfBatch').value) : null,
+    status: $('sfStatus').value,
+    address: $('sfAddress').value.trim()
+  };
   try {
-    const res = await fetch('/api/students', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, mobile, class_name, admission_date, address })
-    });
+    const url = id ? '/api/students/' + id : '/api/students';
+    const method = id ? 'PUT' : 'POST';
+    const res = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const data = await res.json();
     if (!res.ok) { $('sfError').textContent = data.error; return; }
-    toast('Student saved: ' + data.student_code, 'success');
+    toast(id ? 'Student updated.' : 'Student saved: ' + data.student_code, 'success');
     closeModal($('genericModal'));
     loadStudents();
   } catch (e) { $('sfError').textContent = 'Server error.'; }
 };
 
+window.deleteStudent = function(id, name) {
+  const html = `<p style="margin-bottom:1rem">Delete <b>${esc(name)}</b>? All records will be removed. Cannot be undone.</p>
+    <button class="btn-outline" onclick="closeModal(document.getElementById('genericModal'))">Cancel</button>
+    <button class="btn-danger" onclick="confirmDeleteStudent(${id})">🗑️ Delete</button>`;
+  openGeneric('Confirm Delete', html);
+};
+window.confirmDeleteStudent = async function(id) {
+  try {
+    await fetch('/api/students/' + id, { method: 'DELETE' });
+    toast('Student deleted.', 'success');
+    closeModal($('genericModal'));
+    loadStudents();
+  } catch (e) { toast('Error', 'error'); }
+};
+
+// ============ FEES ============
+async function loadFees() {
+  try {
+    const res = await fetch('/api/students');
+    const data = await res.json();
+    const totalCollected = data.students.reduce((s, x) => s + 0, 0);
+    $('feesSummary').innerHTML = `
+      <div class="stat-card"><div class="stat-value">${data.students.length}</div><div class="stat-label">Students</div></div>
+    `;
+    $('feesList').innerHTML = `<div class="card"><table>
+      <tr><th>Student</th><th>Class</th><th>Pending</th><th>Action</th></tr>
+      ${data.students.map(s => `
+        <tr>
+          <td><b>${esc(s.name)}</b><br/><span style="color:var(--muted);font-size:.8rem">${esc(s.student_code)}</span></td>
+          <td>${esc(s.class_name || '-')}</td>
+          <td>${s.pending > 0 ? '<span class="badge red">' + fmtMoney(s.pending) + '</span>' : '<span class="badge green">₹0</span>'}</td>
+          <td><button class="btn-gold" onclick="payClear(${s.id},'${esc(s.name)}')">PAY CLEAR</button></td>
+        </tr>
+      `).join('')}
+    </table></div>`;
+  } catch (e) { toast('Could not load fees', 'error'); }
+}
+
+// ============ PAY CLEAR ============
 window.payClear = function(studentId, studentName) {
   const html = `
     <h3>${esc(studentName)}</h3>
-    <p>Enter payment amount:</p>
+    <p style="color:var(--muted);margin-bottom:1rem">Enter payment amount:</p>
     <div><label>Amount</label><input id="payAmt" type="number"/></div>
     <div><label>Method</label><select id="payMethod"><option>cash</option><option>upi</option><option>bank</option></select></div>
     <div><label>Note</label><input id="payNote"/></div>
-    <div id="payError" style="color:#b91c1c"></div>
-    <button class="btn-primary" onclick="confirmPay(${studentId})">RECORD PAYMENT</button>
+    <div id="payError" style="color:var(--red);font-size:.85rem"></div>
+    <button class="btn-primary" onclick="confirmPay(${studentId})">💰 RECORD PAYMENT</button>
   `;
   openGeneric('PAY CLEAR', html);
 };
@@ -383,13 +536,10 @@ window.confirmPay = async function(studentId) {
   const method = $('payMethod').value;
   const note = $('payNote').value.trim();
   $('payError').textContent = '';
-
   if (!amount || amount <= 0) { $('payError').textContent = 'Invalid amount.'; return; }
-
   try {
     const res = await fetch('/api/pay-clear/' + studentId, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ amount, method, note })
     });
     const data = await res.json();
@@ -399,6 +549,291 @@ window.confirmPay = async function(studentId) {
     loadStudents();
   } catch (e) { $('payError').textContent = 'Server error.'; }
 };
+
+// ============ BATCHES ============
+async function loadBatches() {
+  try {
+    const res = await fetch('/api/batches');
+    const data = await res.json();
+    if (data.batches.length === 0) {
+      $('batchesTable').innerHTML = '<div class="card" style="text-align:center;color:var(--muted)">No batches yet.</div>';
+      return;
+    }
+    $('batchesTable').innerHTML = `<div class="card"><table>
+      <tr><th>ID</th><th>Name</th><th>Subject</th><th>Teacher</th><th>Schedule</th><th>Students</th><th>Actions</th></tr>
+      ${data.batches.map(b => `
+        <tr>
+          <td>#${b.id}</td>
+          <td><b>${esc(b.name)}</b></td>
+          <td>${esc(b.subject || '-')}</td>
+          <td>${esc(b.teacher || '-')}</td>
+          <td>${esc(b.schedule || '-')}</td>
+          <td><span class="badge blue">${b.student_count}</span></td>
+          <td>
+            <button class="btn-outline" onclick="editBatch(${b.id})">✏️</button>
+            <button class="btn-danger" onclick="deleteBatch(${b.id})">🗑️</button>
+          </td>
+        </tr>
+      `).join('')}
+    </table></div>`;
+  } catch (e) { toast('Could not load batches', 'error'); }
+}
+$('addBatchBtn').addEventListener('click', () => openBatchForm(null));
+function openBatchForm(b) {
+  const isEdit = !!b;
+  const data = b || {};
+  const html = `
+    <div class="form-grid">
+      <div><label>Batch Name*</label><input id="bfName" value="${esc(data.name || '')}"/></div>
+      <div><label>Subject</label><input id="bfSubject" value="${esc(data.subject || '')}"/></div>
+      <div><label>Teacher</label><input id="bfTeacher" value="${esc(data.teacher || '')}"/></div>
+      <div style="grid-column:1/-1"><label>Schedule</label><input id="bfSchedule" value="${esc(data.schedule || '')}"/></div>
+    </div>
+    <div id="bfError" style="color:var(--red);font-size:.85rem"></div>
+    <button class="btn-primary" onclick="saveBatch(${isEdit ? data.id : 'null'})">${isEdit ? '💾 Update' : '➕ Create Batch'}</button>
+  `;
+  openGeneric(isEdit ? 'Edit Batch' : 'Create Batch', html);
+}
+window.saveBatch = async function(id) {
+  const name = $('bfName').value.trim();
+  if (!name) { $('bfError').textContent = 'Name required'; return; }
+  const body = { name, subject: $('bfSubject').value.trim(), teacher: $('bfTeacher').value.trim(), schedule: $('bfSchedule').value.trim() };
+  try {
+    const url = id ? '/api/batches/' + id : '/api/batches';
+    const method = id ? 'PUT' : 'POST';
+    const res = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const data = await res.json();
+    if (!res.ok) { $('bfError').textContent = data.error; return; }
+    toast('Batch saved.', 'success');
+    closeModal($('genericModal'));
+    loadBatches();
+  } catch (e) { $('bfError').textContent = 'Server error'; }
+};
+window.editBatch = async function(id) {
+  const res = await fetch('/api/batches');
+  const data = await res.json();
+  const b = data.batches.find(x => x.id === id);
+  if (b) openBatchForm(b);
+};
+window.deleteBatch = function(id) {
+  const html = `<p style="margin-bottom:1rem">Delete this batch? Students will be unassigned.</p>
+    <button class="btn-outline" onclick="closeModal(document.getElementById('genericModal'))">Cancel</button>
+    <button class="btn-danger" onclick="confirmDeleteBatch(${id})">🗑️ Delete</button>`;
+  openGeneric('Confirm Delete', html);
+};
+window.confirmDeleteBatch = async function(id) {
+  await fetch('/api/batches/' + id, { method: 'DELETE' });
+  toast('Batch deleted.', 'success');
+  closeModal($('genericModal'));
+  loadBatches();
+};
+
+// ============ ATTENDANCE ============
+async function loadAttendanceTab() {
+  const sel = $('attBatch');
+  const cur = sel.value;
+  try {
+    const res = await fetch('/api/batches');
+    const data = await res.json();
+    sel.innerHTML = '<option value="">Select Batch</option>' + data.batches.map(b => `<option value="${b.id}">${esc(b.name)}</option>`).join('');
+    sel.value = cur;
+  } catch (e) {}
+  if (!$('attDate').value) $('attDate').value = today();
+}
+$('loadAttendanceBtn').addEventListener('click', async () => {
+  const date = $('attDate').value;
+  const batchId = $('attBatch').value;
+  if (!date || !batchId) { toast('Select date and batch', 'error'); return; }
+  try {
+    const res = await fetch('/api/students');
+    const data = await res.json();
+    const students = data.students.filter(s => s.batch_id === Number(batchId) && s.status === 'active');
+    if (students.length === 0) {
+      $('attendanceList').innerHTML = '<p style="color:var(--muted)">No active students in this batch.</p>';
+      $('saveAttendanceBtn').style.display = 'none';
+      return;
+    }
+    const attRes = await fetch(`/api/attendance?date=${date}&batch_id=${batchId}`);
+    const attData = await attRes.json();
+    const attMap = {};
+    attData.attendance.forEach(a => attMap[a.student_id] = a.status);
+    $('attendanceList').innerHTML = `<table>
+      <tr><th>Student</th><th>Status</th></tr>
+      ${students.map(s => {
+        const st = attMap[s.id] || 'present';
+        return `<tr>
+          <td><b>${esc(s.name)}</b> <span style="color:var(--muted)">${esc(s.student_code)}</span></td>
+          <td>
+            <label style="margin-right:1rem"><input type="radio" name="att_${s.id}" value="present" ${st === 'present' ? 'checked' : ''} style="width:auto"/> Present</label>
+            <label><input type="radio" name="att_${s.id}" value="absent" ${st === 'absent' ? 'checked' : ''} style="width:auto"/> Absent</label>
+          </td>
+        </tr>`;
+      }).join('')}
+    </table>`;
+    $('saveAttendanceBtn').style.display = 'inline-block';
+  } catch (e) { toast('Error loading students', 'error'); }
+});
+$('saveAttendanceBtn').addEventListener('click', async () => {
+  const date = $('attDate').value;
+  const batchId = Number($('attBatch').value);
+  const records = [];
+  document.querySelectorAll('input[type="radio"]:checked').forEach(r => {
+    const sid = Number(r.name.replace('att_', ''));
+    records.push({ student_id: sid, batch_id: batchId, date, status: r.value });
+  });
+  try {
+    await fetch('/api/attendance', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ records }) });
+    toast('Attendance saved.', 'success');
+  } catch (e) { toast('Error saving', 'error'); }
+});
+
+// ============ EXAMS ============
+async function loadExams() {
+  try {
+    const res = await fetch('/api/exams');
+    const data = await res.json();
+    if (data.exams.length === 0) {
+      $('examsTable').innerHTML = '<div class="card" style="text-align:center;color:var(--muted)">No exams yet.</div>';
+      $('resultsSection').innerHTML = '';
+      return;
+    }
+    $('examsTable').innerHTML = `<div class="card"><table>
+      <tr><th>ID</th><th>Name</th><th>Batch</th><th>Subject</th><th>Max Marks</th><th>Date</th><th>Actions</th></tr>
+      ${data.exams.map(e => `
+        <tr>
+          <td>#${e.id}</td>
+          <td><b>${esc(e.name)}</b></td>
+          <td>${esc(e.batch_name || '-')}</td>
+          <td>${esc(e.subject || '-')}</td>
+          <td>${e.max_marks}</td>
+          <td>${e.exam_date || '-'}</td>
+          <td>
+            <button class="btn-gold" onclick="enterMarks(${e.id})">✏️ Marks</button>
+            <button class="btn-danger" onclick="deleteExam(${e.id})">🗑️</button>
+          </td>
+        </tr>
+      `).join('')}
+    </table></div>`;
+    $('resultsSection').innerHTML = '';
+  } catch (e) { toast('Could not load exams', 'error'); }
+}
+$('addExamBtn').addEventListener('click', async () => {
+  let batchOptions = '<option value="">None</option>';
+  try {
+    const r = await fetch('/api/batches');
+    const d = await r.json();
+    batchOptions += d.batches.map(b => `<option value="${b.id}">${esc(b.name)}</option>`).join('');
+  } catch (e) {}
+  const html = `
+    <div class="form-grid">
+      <div><label>Exam Name*</label><input id="efName"/></div>
+      <div><label>Batch</label><select id="efBatch">${batchOptions}</select></div>
+      <div><label>Subject</label><input id="efSubject"/></div>
+      <div><label>Max Marks*</label><input id="efMax" type="number" value="100"/></div>
+      <div><label>Exam Date</label><input id="efDate" type="date" value="${today()}"/></div>
+    </div>
+    <div id="efError" style="color:var(--red)"></div>
+    <button class="btn-primary" onclick="saveExam()">➕ Create</button>
+  `;
+  openGeneric('Create Exam', html);
+});
+window.saveExam = async function() {
+  const name = $('efName').value.trim();
+  const max_marks = Number($('efMax').value);
+  if (!name || !max_marks) { $('efError').textContent = 'Required fields missing'; return; }
+  const body = { name, max_marks, batch_id: $('efBatch').value ? Number($('efBatch').value) : null, subject: $('efSubject').value.trim(), exam_date: $('efDate').value };
+  try {
+    const res = await fetch('/api/exams', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const data = await res.json();
+    if (!res.ok) { $('efError').textContent = data.error; return; }
+    toast('Exam created.', 'success');
+    closeModal($('genericModal'));
+    loadExams();
+  } catch (e) { $('efError').textContent = 'Server error'; }
+};
+window.deleteExam = function(id) {
+  const html = `<p style="margin-bottom:1rem">Delete this exam and all its results?</p>
+    <button class="btn-outline" onclick="closeModal(document.getElementById('genericModal'))">Cancel</button>
+    <button class="btn-danger" onclick="confirmDeleteExam(${id})">🗑️ Delete</button>`;
+  openGeneric('Confirm Delete', html);
+};
+window.confirmDeleteExam = async function(id) {
+  await fetch('/api/exams/' + id, { method: 'DELETE' });
+  toast('Exam deleted.', 'success');
+  closeModal($('genericModal'));
+  loadExams();
+};
+window.enterMarks = async function(examId) {
+  try {
+    const examRes = await fetch('/api/exams/' + examId + '/results');
+    const examData = await examRes.json();
+    const exam = examData.exam;
+    const resultsMap = {};
+    examData.results.forEach(r => resultsMap[r.student_id] = r.marks);
+    const stuRes = await fetch('/api/students');
+    const stuData = await stuRes.json();
+    const students = exam.batch_id ? stuData.students.filter(s => s.batch_id === exam.batch_id && s.status === 'active') : stuData.students.filter(s => s.status === 'active');
+    if (students.length === 0) { toast('No students for this exam', 'error'); return; }
+    const html = `<table>
+      <tr><th>Student</th><th>Marks (out of ${exam.max_marks})</th></tr>
+      ${students.map(s => `<tr><td>${esc(s.name)} <span style="color:var(--muted)">${esc(s.student_code)}</span></td>
+        <td><input class="mark-input" data-student="${s.id}" type="number" min="0" max="${exam.max_marks}" value="${resultsMap[s.id] !== undefined ? resultsMap[s.id] : ''}" style="max-width:120px"/></td></tr>`).join('')}
+    </table>
+    <div id="marksError" style="color:var(--red);margin:.5rem 0"></div>
+    <button class="btn-primary" onclick="saveMarks(${examId})">💾 Save Marks</button>`;
+    openGeneric('Enter Marks — ' + exam.name, html);
+  } catch (e) { toast('Error loading', 'error'); }
+};
+window.saveMarks = async function(examId) {
+  const results = [];
+  document.querySelectorAll('.mark-input').forEach(inp => {
+    if (inp.value === '') return;
+    results.push({ student_id: Number(inp.dataset.student), marks: Number(inp.value) });
+  });
+  try {
+    const res = await fetch('/api/exams/' + examId + '/results', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ results }) });
+    const data = await res.json();
+    if (!res.ok) { $('marksError').textContent = data.error; return; }
+    toast('Marks saved.', 'success');
+    closeModal($('genericModal'));
+  } catch (e) { $('marksError').textContent = 'Server error'; }
+};
+
+// ============ REPORTS ============
+function downloadCSV(filename, rows) {
+  const csv = rows.map(r => r.map(c => {
+    const v = String(c == null ? '' : c);
+    return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  }).join(',')).join('\n');
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  toast('Exported ' + filename, 'success');
+}
+$('repStudents').addEventListener('click', async () => {
+  const res = await fetch('/api/reports/students');
+  const data = await res.json();
+  const rows = [['Student ID', 'Name', 'Parent', 'Mobile', 'Class', 'Batch', 'Admission Date', 'Status']];
+  data.rows.forEach(s => rows.push([s.student_code, s.name, s.parent_name, s.mobile, s.class_name, s.batch_name, s.admission_date, s.status]));
+  downloadCSV('students.csv', rows);
+});
+$('repPayments').addEventListener('click', async () => {
+  const res = await fetch('/api/reports/payments');
+  const data = await res.json();
+  const rows = [['Date', 'Student', 'Student ID', 'Amount', 'Method', 'Receipt', 'Note']];
+  data.rows.forEach(p => rows.push([p.payment_date, p.student_name, p.student_code, p.amount, p.method, p.receipt_no, p.note || '']));
+  downloadCSV('payments.csv', rows);
+});
+$('repPending').addEventListener('click', async () => {
+  const res = await fetch('/api/reports/pending');
+  const data = await res.json();
+  const rows = [['Student ID', 'Name', 'Mobile', 'Class', 'Pending']];
+  data.rows.forEach(s => rows.push([s.student_code, s.name, s.mobile, s.class_name, s.pending]));
+  downloadCSV('pending-fees.csv', rows);
+});
 </script>
 </body>
 </html>
